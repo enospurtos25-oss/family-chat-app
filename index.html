@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f2e8" />
+    <meta name="description" content="Aile icin hizli mini mesajlasma uygulamasi." />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+    <title>Aile Mesaj</title>
+  </head>
+  <body>
+    <main class="app-shell" id="app">
+      <section class="login-view" id="loginView" aria-labelledby="loginTitle">
+        <div class="brand-mark" aria-hidden="true">
+          <span>A</span>
+        </div>
+        <div class="login-copy">
+          <p class="eyebrow">Mini aile hattı</p>
+          <h1 id="loginTitle">Aile Mesaj</h1>
+          <p>İsmini yaz, aile kodunu gir, konuşmaya katıl.</p>
+        </div>
+
+        <form class="login-card" id="loginForm">
+          <label for="nameInput">İsim</label>
+          <input id="nameInput" name="name" maxlength="24" autocomplete="name" placeholder="Örn. Anne" required />
+
+          <label for="roomInput">Aile kodu</label>
+          <input
+            id="roomInput"
+            name="room"
+            maxlength="32"
+            autocomplete="off"
+            placeholder="Örn. ailem"
+            required
+          />
+
+          <button type="submit">Giriş yap</button>
+        </form>
+      </section>
+
+      <section class="chat-view is-hidden" id="chatView" aria-label="Mesajlaşma">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="roomLabel">Aile</p>
+            <h1>Aile Mesaj</h1>
+          </div>
+          <div class="top-actions">
+            <span class="status-pill" id="statusPill">Bağlanıyor</span>
+            <button class="icon-button" id="logoutButton" title="Çıkış yap" type="button" aria-label="Çıkış yap">
+              <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="notice is-hidden" id="notice"></div>
+
+        <ol class="messages" id="messages" aria-live="polite"></ol>
+
+        <form class="composer" id="messageForm">
+          <input id="messageInput" maxlength="500" autocomplete="off" placeholder="Mesaj yaz" required />
+          <button type="submit">Gönder</button>
+        </form>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

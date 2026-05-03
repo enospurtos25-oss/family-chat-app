@@ -1,0 +1,9 @@
+{
+  "name": "aile-mesaj",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check api/messages.js"
+  }
+}
